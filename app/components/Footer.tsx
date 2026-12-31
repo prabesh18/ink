@@ -1,21 +1,21 @@
 export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src="/ink-new-logo.jpeg" alt="INK Consult logo" className="h-12 w-12 rounded-md bg-white object-contain p-1" />
+              <img src="/ink-new-logo.jpeg" alt="INK Consult logo" className="h-10 w-10 rounded-md bg-white object-contain p-1" />
               <div>
-                <p className="text-lg font-semibold text-white">INK Consult Pvt. Ltd.</p>
-                <p className="text-sm text-cyan-300">Engineering Consultancy for Sustainable Development</p>
+                <p className="text-base font-semibold text-white">INK Consult Pvt. Ltd.</p>
+                <p className="text-xs text-cyan-300">Engineering Consultancy for Sustainable Development</p>
               </div>
             </div>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
               INK Consult is a trusted engineering consultancy in Nepal, delivering practical solutions in water resources, irrigation, infrastructure, environmental studies, and construction supervision with integrity and technical excellence.
             </p>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3">
               <a
                 href="https://www.facebook.com/inkconsult"
                 target="_blank"
@@ -43,7 +43,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white">Quick Links</h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               <li><a href="/about" className="text-slate-400 transition hover:text-white">About Us</a></li>
               <li><a href="/services" className="text-slate-400 transition hover:text-white">Services</a></li>
               <li><a href="/projects" className="text-slate-400 transition hover:text-white">Projects</a></li>
@@ -53,7 +53,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white">Contact</h3>
-            <ul className="mt-5 space-y-3 text-sm text-slate-400">
+            <ul className="mt-3 space-y-2 text-sm text-slate-400">
               <li>Shankhamul, Lalitpur, Nepal</li>
               <li>
                 <a href="mailto:info@inkconsult.com.np" className="transition hover:text-white">
@@ -69,7 +69,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 text-center text-sm text-slate-500">
+        <div className="mt-6 border-t border-slate-800 pt-4 text-center text-sm text-slate-500">
           <p>&copy; 2026 INK Consult Pvt. Ltd. All rights reserved.</p>
         </div>
       </div>

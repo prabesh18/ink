@@ -78,7 +78,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
 
   return (
     <div className="mx-auto max-w-6xl px-6">
-      <div className="relative flex items-center justify-center gap-6 py-12" onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
+      <div className="relative flex items-center justify-center gap-4 py-4" onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
         {/* Previous Button */}
         <button
           onClick={goToPrev}
@@ -108,7 +108,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
 
         {/* Center Member (Large - Featured) */}
         <div className="flex flex-col items-center">
-          <div className="relative w-56 h-72 md:w-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-transform">
+          <div className="relative h-56 w-44 overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-64 md:w-52">
             <img
               src={currentMember.image}
               alt={currentMember.name}
@@ -116,9 +116,9 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
               className="w-full h-full object-cover bg-slate-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <p className="text-2xl font-bold">{currentMember.name}</p>
-              <p className="text-sky-200 text-sm mt-2">{currentMember.role}</p>
+            <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <p className="text-lg font-bold">{currentMember.name}</p>
+              <p className="mt-1 text-xs text-sky-200">{currentMember.role}</p>
             </div>
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
       </div>
 
       {/* Indicator Dots */}
-      <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
         {members.map((_, idx) => (
           <button
             key={idx}

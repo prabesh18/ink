@@ -153,16 +153,16 @@ export default function ClientCarousel() {
           ref={scrollerRef}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
-          className="no-scrollbar mx-4 flex gap-6 overflow-x-auto scroll-smooth px-2 py-6 snap-x snap-mandatory"
+          className="no-scrollbar mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 py-3"
         >
           {clients.map((c, i) => (
             <div
               key={c.name}
               data-card
-              className="snap-start min-w-[220px] max-w-[260px] flex-shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-md"
+              className="snap-start min-w-[180px] max-w-[210px] flex-shrink-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
             >
               <a href={c.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block">
-                <div className="h-40 w-full flex items-center justify-center overflow-hidden rounded-xl bg-slate-50">
+                <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50">
                   <img
                     src={c.logo ?? c.src}
                     alt={c.name}

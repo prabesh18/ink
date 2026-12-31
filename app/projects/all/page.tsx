@@ -81,33 +81,33 @@ export default function AllProjectsPage() {
     <main className="bg-[#f6f8fb] text-slate-950">
       <Header />
 
-      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-16">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <h1 className="text-4xl font-bold text-sky-900 mb-4">All Projects</h1>
-          <p className="text-xl text-slate-700 max-w-3xl mx-auto">
+      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-10">
+        <div className="mx-auto max-w-7xl px-5 text-center sm:px-6">
+          <h1 className="mb-2 text-3xl font-bold text-sky-900 sm:text-4xl">All Projects</h1>
+          <p className="mx-auto max-w-3xl text-sm text-slate-700 sm:text-base">
             A full portfolio of 12 project showcases with images and details, ready for your edits.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-6">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => (
-            <article key={project.title} className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl transition hover:-translate-y-1 hover:shadow-2xl">
-              <div className="h-64 overflow-hidden bg-slate-100">
+            <article key={project.title} className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="h-44 overflow-hidden bg-slate-100">
                 <img
                   src={project.image}
                   alt={project.title}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="p-7">
-                <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
+              <div className="p-4">
+                <span className="inline-flex rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-sky-700">
                   {project.category}
                 </span>
-                <h2 className="mt-5 text-2xl font-semibold text-slate-900">{project.title}</h2>
-                <p className="mt-3 text-slate-600">{project.location}</p>
-                <div className="mt-8 flex items-center justify-between">
+                <h2 className="mt-3 text-lg font-semibold text-slate-900">{project.title}</h2>
+                <p className="mt-1 text-sm text-slate-600">{project.location}</p>
+                <div className="mt-4 flex items-center justify-between">
                   <span className="text-sm font-semibold text-slate-900">Project details</span>
                   <span className="text-slate-500">→</span>
                 </div>

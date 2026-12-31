@@ -36,13 +36,13 @@ export default function Header() {
   const linkClass = "text-sm font-medium text-slate-200 transition-colors hover:text-white";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 text-white shadow-lg shadow-slate-950/20 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
-        <Link href="/#top" aria-label="Go to home" onClick={handleHomeClick} className="inline-flex items-center gap-3">
-          <div className="rounded-md bg-white p-1 shadow-sm">
-            <img src="/ink-new-logo.jpeg" alt="INK Consult logo" className="h-11 w-11 object-contain" />
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 text-white shadow-md shadow-slate-950/20 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+        <Link href="/#top" aria-label="Go to home" onClick={handleHomeClick} className="inline-flex items-center gap-2.5">
+          <div className="rounded-md bg-white p-0.5 shadow-sm">
+            <img src="/ink-new-logo.jpeg" alt="INK Consult logo" className="h-9 w-9 object-contain" />
           </div>
-          <span className="text-sm font-semibold tracking-wide text-slate-100 sm:text-base">INK Consult Pvt. Ltd.</span>
+          <span className="text-sm font-semibold tracking-wide text-slate-100">INK Consult Pvt. Ltd.</span>
         </Link>
 
         <nav className="hidden md:block">
@@ -78,7 +78,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden items-center gap-2 rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-400 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400 sm:inline-flex"
           >
             Get in Touch
             <span aria-hidden="true">→</span>

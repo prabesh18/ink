@@ -100,24 +100,24 @@ export default function ProjectsCarousel({ projects }: { projects: Project[] }) 
           ref={scrollerRef}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
-          className="no-scrollbar mx-4 flex gap-6 overflow-x-auto scroll-smooth px-2 py-6 snap-x snap-mandatory"
+          className="no-scrollbar mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 py-3"
         >
           {projects.map((project, i) => {
             return (
             <Link href={`/projects/${project.slug}`} key={project.slug} className="no-underline">
               <article
                 data-card
-                className="snap-start min-w-[280px] max-w-[300px] flex-shrink-0 rounded-[1.25rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="snap-start min-w-[240px] max-w-[260px] flex-shrink-0 rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="h-44 w-full rounded-t-[1.25rem] object-cover bg-slate-100" />
-                <div className="p-5">
-                  <div className="flex items-center gap-4">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700">{project.icon ?? '→'}</div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">{project.category}</p>
+                <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="h-32 w-full rounded-t-xl object-cover bg-slate-100" />
+                <div className="p-3.5">
+                  <div className="flex items-center gap-3">
+                    <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sm text-sky-700">{project.icon ?? '→'}</div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-700">{project.category}</p>
                   </div>
-                  <h4 className="mt-4 text-lg font-semibold text-slate-950">{project.title}</h4>
-                  <p className="mt-2 text-sm text-slate-600">{project.location}</p>
-                  <div className="mt-6 flex items-center gap-3 text-sm font-semibold text-slate-700">
+                  <h4 className="mt-2 line-clamp-2 text-base font-semibold text-slate-950">{project.title}</h4>
+                  <p className="mt-1 text-sm text-slate-600">{project.location}</p>
+                  <div className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sky-700">→</span>
                     <span>Explore project</span>
                   </div>

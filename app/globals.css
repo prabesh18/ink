@@ -30,10 +30,10 @@ img {
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-sky-700 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-sky-900/10 transition duration-200 hover:bg-sky-800;
+    @apply inline-flex items-center justify-center rounded-full bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sky-900/10 transition duration-200 hover:bg-sky-800;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition duration-200 hover:border-sky-300 hover:bg-sky-50;
+    @apply inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition duration-200 hover:border-sky-300 hover:bg-sky-50;
   }
 }
