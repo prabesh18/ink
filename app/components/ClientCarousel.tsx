@@ -131,7 +131,11 @@ export default function ClientCarousel() {
     const card = el.querySelectorAll("[data-card]")[i] as HTMLElement | undefined;
     if (card) {
       const paddingLeft = parseInt(getComputedStyle(el).paddingLeft, 10) || 0;
-      el.scrollTo({ left: Math.max(card.offsetLeft - paddingLeft, 0), behavior: "smooth" });
+      const wrapsToStart = i === 0 && el.scrollLeft > el.clientWidth;
+      el.scrollTo({
+        left: Math.max(card.offsetLeft - paddingLeft, 0),
+        behavior: wrapsToStart ? "auto" : "smooth",
+      });
       setIndex(i);
     }
   };
@@ -153,13 +157,13 @@ export default function ClientCarousel() {
           ref={scrollerRef}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
-          className="no-scrollbar mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 py-3"
+          className="carousel-scroller mx-4 flex gap-3 px-2 py-3"
         >
           {clients.map((c, i) => (
             <div
               key={c.name}
               data-card
-              className="snap-start min-w-[180px] max-w-[210px] flex-shrink-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+              className="min-w-[180px] max-w-[210px] flex-shrink-0 snap-start rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
             >
               <a href={c.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block">
                 <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50">

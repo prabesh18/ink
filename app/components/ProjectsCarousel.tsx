@@ -77,7 +77,11 @@ export default function ProjectsCarousel({ projects }: { projects: Project[] }) 
     const card = el.querySelectorAll("[data-card]")[i] as HTMLElement | undefined;
     if (card) {
       const paddingLeft = parseInt(getComputedStyle(el).paddingLeft, 10) || 0;
-      el.scrollTo({ left: Math.max(card.offsetLeft - paddingLeft, 0), behavior: "smooth" });
+      const wrapsToStart = i === 0 && el.scrollLeft > el.clientWidth;
+      el.scrollTo({
+        left: Math.max(card.offsetLeft - paddingLeft, 0),
+        behavior: wrapsToStart ? "auto" : "smooth",
+      });
       setIndex(i);
     }
   }
@@ -100,14 +104,14 @@ export default function ProjectsCarousel({ projects }: { projects: Project[] }) 
           ref={scrollerRef}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
-          className="no-scrollbar mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 py-3"
+          className="carousel-scroller mx-4 flex gap-3 px-2 py-3"
         >
           {projects.map((project, i) => {
             return (
             <Link href={`/projects/${project.slug}`} key={project.slug} className="no-underline">
               <article
                 data-card
-                className="snap-start min-w-[240px] max-w-[260px] flex-shrink-0 rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="min-w-[240px] max-w-[260px] flex-shrink-0 snap-start rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="h-32 w-full rounded-t-xl object-cover bg-slate-100" />
                 <div className="p-3.5">

@@ -15,7 +15,56 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+}
+
+.reveal-ready [data-reveal] {
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.reveal-ready [data-reveal="right"]:not(.is-visible) {
+  transform: translateX(-40px);
+}
+
+.reveal-ready [data-reveal="left"]:not(.is-visible) {
+  transform: translateX(40px);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+}
+
+.carousel-scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal]:not(.is-visible),
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 body {
