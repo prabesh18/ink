@@ -100,7 +100,7 @@ img {
 }
 
 .hero-bg-slide.is-active {
-  opacity: 0.78;
+  opacity: 0.9;
   animation: hero-bg-zoom 4.5s ease-out forwards;
 }
 
@@ -118,7 +118,7 @@ img {
   }
 
   .hero-bg-slide.is-active {
-    opacity: 0.7;
+    opacity: 0.82;
     transform: none;
   }
 }

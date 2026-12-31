@@ -119,8 +119,8 @@ function HeroSection() {
           />
         ))}
       </div>
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/92 via-white/70 to-white/28" />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/25 via-transparent to-white/20" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/84 via-white/56 to-white/16" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/14 via-transparent to-white/10" />
       <div className="absolute -left-24 top-10 z-[1] h-48 w-48 rounded-full bg-orange-500/10 blur-3xl" />
       <div className="absolute right-16 bottom-8 z-[1] h-52 w-52 rounded-full bg-sky-500/10 blur-3xl" />
 
