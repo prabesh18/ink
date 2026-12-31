@@ -88,14 +88,15 @@ function SiteHeader() {
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-cyan-50 py-8 text-slate-900 lg:py-10">
-      <div className="absolute inset-0 bg-[url('/photos/46a.jpg')] bg-cover bg-center opacity-15" />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/88 to-sky-50/80" />
+    <section className="relative overflow-hidden bg-sky-100 py-8 text-slate-900 lg:py-10">
+      <div className="absolute inset-0 bg-[url('/photos/46a.jpg')] bg-cover bg-center opacity-40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/82 via-white/58 to-sky-50/28" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-sky-100/25" />
       <div className="absolute -left-24 top-10 h-48 w-48 rounded-full bg-orange-500/10 blur-3xl" />
       <div className="absolute right-16 bottom-8 h-52 w-52 rounded-full bg-sky-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
-        <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+        <div className="grid items-stretch gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
           <div className="space-y-5">
             <div className="max-w-2xl space-y-3">
               <p className="inline-flex rounded-full bg-slate-900 px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-orange-300 shadow-sm">
@@ -149,12 +150,12 @@ function HeroSection() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-md shadow-slate-900/10">
-            <div className="overflow-hidden rounded-xl">
+          <div className="relative h-[240px] overflow-hidden rounded-[1.35rem] border border-rose-200/70 bg-rose-100 p-2 shadow-md shadow-slate-900/10 sm:h-[280px] sm:p-2.5 lg:h-auto lg:min-h-full">
+            <div className="absolute inset-2 overflow-hidden rounded-[1.05rem] border border-white/80 sm:inset-2.5">
               <img
                 src="/photos/top.jpg"
                 alt="Construction site"
-                className="h-[220px] w-full object-cover sm:h-[260px] lg:h-[300px]"
+                className="h-full w-full object-cover object-[center_38%]"
               />
             </div>
           </div>
