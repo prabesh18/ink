@@ -49,12 +49,12 @@ img {
   }
 }
 
-@keyframes hero-kenburns {
+@keyframes hero-bg-zoom {
   from {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+    transform: scale(1.16) translate3d(-2.5%, -1.5%, 0);
   }
 }
 
@@ -92,10 +92,16 @@ img {
   animation-delay: 0.48s;
 }
 
-.hero-bg-motion {
-  animation: hero-kenburns 16s ease-in-out infinite alternate;
-  transform-origin: center center;
-  will-change: transform;
+.hero-bg-slide {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1s ease;
+  will-change: opacity, transform;
+}
+
+.hero-bg-slide.is-active {
+  opacity: 0.78;
+  animation: hero-bg-zoom 4.5s ease-out forwards;
 }
 
 .hero-dot {
@@ -104,8 +110,15 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-fade-up,
-  .hero-bg-motion,
+  .hero-bg-slide,
+  .hero-bg-slide.is-active,
   .hero-dot {
     animation: none;
+    transition: none;
+  }
+
+  .hero-bg-slide.is-active {
+    opacity: 0.7;
+    transform: none;
   }
 }
