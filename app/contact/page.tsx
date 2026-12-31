@@ -26,7 +26,7 @@ export default function Contact() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-16">
         <div className="mx-auto max-w-7xl px-6 text-center">
-          <h1 className="text-5xl font-bold text-sky-900 mb-4">Contact Us</h1>
+          <h1 className="text-4xl font-bold text-sky-900 mb-4">Contact Us</h1>
           <p className="text-xl text-slate-700">Get in touch for consulting, design, and supervision services</p>
         </div>
       </section>

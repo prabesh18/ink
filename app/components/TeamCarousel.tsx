@@ -94,7 +94,9 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
             <img
               src={prevMember.image}
               alt={prevMember.name}
-              className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover bg-slate-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sky-900/60 to-transparent"></div>
           </div>
@@ -110,7 +112,8 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
             <img
               src={currentMember.image}
               alt={currentMember.name}
-              className="w-full h-full object-cover"
+              decoding="async"
+              className="w-full h-full object-cover bg-slate-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
@@ -126,7 +129,9 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
             <img
               src={nextMember.image}
               alt={nextMember.name}
-              className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover bg-slate-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sky-900/60 to-transparent"></div>
           </div>

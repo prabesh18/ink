@@ -109,7 +109,7 @@ export default function ProjectsCarousel({ projects }: { projects: Project[] }) 
                 data-card
                 className="snap-start min-w-[280px] max-w-[300px] flex-shrink-0 rounded-[1.25rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <img src={project.image} alt={project.title} className="h-44 w-full rounded-t-[1.25rem] object-cover" />
+                <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="h-44 w-full rounded-t-[1.25rem] object-cover bg-slate-100" />
                 <div className="p-5">
                   <div className="flex items-center gap-4">
                     <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700">{project.icon ?? '→'}</div>

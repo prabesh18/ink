@@ -43,7 +43,7 @@ const clients = [
     name: "Alternative Energy Promotion Centre",
     src: "https://via.placeholder.com/240x160?text=World+Bank",
     logo: "/photos/fwmrc.png",
-    url: "www.aepc.gov.np",
+    url: "https://www.aepc.gov.np/",
   },
   {
     name: "National Botanical Garden, Godawari",
@@ -166,6 +166,8 @@ export default function ClientCarousel() {
                   <img
                     src={c.logo ?? c.src}
                     alt={c.name}
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-full max-w-full object-contain p-4"
                   />
                 </div>

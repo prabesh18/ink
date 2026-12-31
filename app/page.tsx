@@ -88,20 +88,20 @@ function SiteHeader() {
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-sky-100 to-blue-100 py-28 text-slate-900">
-      <div className="absolute inset-0 bg-[url('/photos/46a.jpg')] bg-cover bg-center opacity-30" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-sky-50/20 to-sky-100/30 mix-blend-multiply" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-cyan-50 py-16 text-slate-900 lg:py-20">
+      <div className="absolute inset-0 bg-[url('/photos/46a.jpg')] bg-cover bg-center opacity-20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-sky-50/70" />
       <div className="absolute -left-24 top-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl" />
       <div className="absolute right-20 bottom-16 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-6">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
-          <div className="space-y-8">
-            <div className="max-w-3xl space-y-6">
-              <p className="inline-flex rounded-full bg-slate-800/70 px-4 py-2 text-sm font-semibold uppercase tracking-[0.25em] text-orange-300 shadow-sm shadow-slate-950/40">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-center">
+          <div className="space-y-7">
+            <div className="max-w-3xl space-y-5">
+              <p className="inline-flex rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-orange-300 shadow-sm">
                 {siteContent.hero.eyebrow}
               </p>
-              <h1 className="text-5xl font-bold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+              <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
                 {siteContent.hero.title}
               </h1>
               <p className="text-lg leading-8 text-slate-700 max-w-2xl">
@@ -109,34 +109,34 @@ function HeroSection() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-orange-500 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-orange-500/25 transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-orange-500 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-400"
               >
                 {siteContent.hero.primaryCta} <span aria-hidden="true">→</span>
               </a>
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-3 rounded-full border border-slate-700 bg-slate-950/10 px-8 py-4 text-base font-semibold text-white transition hover:border-slate-500 hover:bg-slate-900/20"
+                className="inline-flex items-center justify-center gap-3 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm transition hover:border-sky-300 hover:bg-sky-50"
               >
                 {siteContent.hero.secondaryCta}
               </a>
               <a
                 href="/about"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-slate-900 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-slate-950/20 transition hover:bg-slate-800"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-slate-900 px-7 py-3.5 text-base font-semibold text-white shadow-md transition hover:bg-slate-800"
               >
                 Learn More About Us
               </a>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {heroStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="min-w-[10rem] rounded-[1.75rem] bg-white p-6 text-center text-slate-950 border border-slate-200 shadow-lg shadow-slate-950/10 overflow-hidden"
+                  className="rounded-2xl bg-white/95 p-4 text-center text-slate-950 border border-slate-200 shadow-sm overflow-hidden"
                 >
-                  <p className="text-3xl font-bold text-orange-400">{stat.value}</p>
+                  <p className="text-3xl font-bold text-sky-700">{stat.value}</p>
                   <p className="mt-2 text-[0.68rem] uppercase tracking-[0.18em] leading-5 text-slate-500">
                     {stat.label.split("\n").map((line, index) => (
                       <span key={index} className="block break-words">
@@ -149,12 +149,12 @@ function HeroSection() {
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-slate-600/20 bg-red-100 p-6 shadow-2xl shadow-slate-950/20">
-            <div className="overflow-hidden rounded-[1.75rem] border border-slate-200 shadow-xl shadow-slate-950/20">
+          <div className="rounded-[1.75rem] border border-white/70 bg-white/80 p-3 shadow-xl shadow-slate-900/10">
+            <div className="overflow-hidden rounded-[1.35rem] border border-slate-200">
               <img
                 src="/photos/top.jpg"
                 alt="Construction site"
-                className="h-[620px] w-full object-cover"
+                className="h-[420px] w-full object-cover lg:h-[480px]"
               />
             </div>
           </div>
@@ -166,7 +166,7 @@ function HeroSection() {
 
 function AboutSection() {
   return (
-    <section id="about" className="bg-white text-slate-900 mx-auto max-w-7xl px-6 py-24 rounded-[2rem] shadow-2xl my-12">
+    <section id="about" className="bg-white text-slate-900 mx-auto max-w-7xl px-6 py-16 rounded-[1.5rem] shadow-lg my-8">
       <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
         <div>
           <h2 className="text-3xl font-semibold">About INK Consult Pvt. Ltd.</h2>
@@ -198,7 +198,7 @@ function AboutSection() {
         <div className="space-y-6">
           <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl">
             <img
-              src="/photos/Water resources.jpeg"
+              src="/photos/Water%20resources.jpeg"
               alt="Water resources engineering project"
               className="h-80 w-full object-cover"
             />
@@ -223,7 +223,7 @@ function AboutSection() {
 
 function MissionVisionSection() {
   return (
-    <section className="bg-slate-50 text-slate-900 mx-auto max-w-7xl px-6 py-24 rounded-[2rem] shadow-2xl my-12">
+    <section className="bg-slate-50 text-slate-900 mx-auto max-w-7xl px-6 py-16 rounded-[1.5rem] shadow-lg my-8">
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-lg">
           <h2 className="text-3xl font-semibold text-slate-950">Our Mission</h2>
@@ -268,7 +268,7 @@ function ServiceCard({ service }: { service: ServiceItem }) {
 
 function ServicesSection() {
   return (
-    <section id="services" className="bg-white text-slate-900 py-24">
+    <section id="services" className="bg-white text-slate-900 py-16">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-slate-900">Our Services</h2>
@@ -288,7 +288,7 @@ function ServicesSection() {
 
 function FeaturedProjectSection({ featuredProject, sliderProjects }: { featuredProject: ProjectItem; sliderProjects: ProjectItem[] }) {
   return (
-    <section id="projects" className="bg-white text-slate-900 mx-auto max-w-7xl px-6 py-24 rounded-[2rem] shadow-2xl my-12">
+    <section id="projects" className="bg-white text-slate-900 mx-auto max-w-7xl px-6 py-16 rounded-[1.5rem] shadow-lg my-8">
       <div className="text-center mb-12">
         <h2 className="text-4xl font-bold text-sky-900">Featured Projects</h2>
         <p className="mt-4 text-slate-600 text-lg max-w-3xl mx-auto">
@@ -309,7 +309,7 @@ function FeaturedProjectSection({ featuredProject, sliderProjects }: { featuredP
             <div className="mt-10 space-y-8">
               <div>
                 <p className="text-sm uppercase tracking-[0.24em] text-cyan-300">Featured Work</p>
-                <h3 className="mt-4 max-w-3xl text-5xl font-bold tracking-tight">
+                <h3 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">
                   {featuredProject.title}
                 </h3>
                 <p className="mt-4 text-slate-300 max-w-2xl">
@@ -359,7 +359,7 @@ function FeaturedProjectSection({ featuredProject, sliderProjects }: { featuredP
 
 function ClientsSection() {
   return (
-    <section className="bg-white text-slate-900 mx-auto max-w-7xl px-6 py-24 rounded-[2rem] shadow-2xl my-12">
+    <section className="bg-white text-slate-900 mx-auto max-w-7xl px-6 py-16 rounded-[1.5rem] shadow-lg my-8">
       <h2 className="text-4xl font-bold text-center text-slate-900 mb-12">Our Clients</h2>
       <div className="rounded-2xl p-12 bg-slate-50">
         <ClientCarousel />
@@ -370,7 +370,7 @@ function ClientsSection() {
 
 function TeamSection() {
   return (
-    <section id="team" className="bg-white text-slate-900 py-24">
+    <section id="team" className="bg-white text-slate-900 py-16">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-slate-900">Meet Our Team</h2>
@@ -398,10 +398,10 @@ function ContactInfoCard({ icon, title, children }: ContactInfoCardProps) {
 
 function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionProps) {
   return (
-    <section id="contact" className="bg-white text-slate-900 py-24 rounded-[2rem] shadow-2xl mx-auto max-w-7xl my-12">
+    <section id="contact" className="bg-white text-slate-900 py-16 rounded-[1.5rem] shadow-lg mx-auto max-w-7xl my-8">
       <div className="mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-bold text-sky-900 mb-4">
+          <h2 className="text-4xl font-bold text-sky-900 mb-4">
             Let's Build <span className="text-amber-400">together</span>
           </h2>
           <p className="text-xl text-slate-700">Ready to start your project? Contact us today for a free consultation and quote.</p>

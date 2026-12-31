@@ -56,7 +56,7 @@ export default function Projects() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-16">
         <div className="mx-auto max-w-7xl px-6 text-center">
-          <h1 className="text-5xl font-bold text-sky-900 mb-4">Our Projects</h1>
+          <h1 className="text-4xl font-bold text-sky-900 mb-4">Our Projects</h1>
           <p className="text-xl text-slate-700 max-w-3xl mx-auto">Portfolio of successful infrastructure projects across Nepal</p>
         </div>
       </section>
@@ -105,7 +105,7 @@ export default function Projects() {
                     <div
                       className="absolute inset-0 bg-cover bg-center"
                       style={{
-                        backgroundImage: `url('${project.image}')`,
+                        backgroundImage: `url("${project.image}")`,
                       }}
                     >
                       {/* Overlay */}

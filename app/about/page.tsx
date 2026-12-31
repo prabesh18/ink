@@ -2,13 +2,13 @@ import Header from "../components/Header";
 
 export default function AboutPage() {
   return (
-    <main className="bg-slate-50 text-slate-950">
+    <main className="bg-[#f6f8fb] text-slate-950">
       <Header />
       <section id="about" className="bg-sky-950 text-white">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
           <div className="max-w-4xl">
             <p className="text-sm uppercase tracking-[0.3em] text-cyan-200">About INK Consult Pvt. Ltd.</p>
-            <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl">
+            <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
               A trusted partner in engineering solutions for resilient communities.
             </h1>
             <p className="mt-8 text-xl leading-9 text-slate-200">
@@ -50,7 +50,7 @@ export default function AboutPage() {
           <div className="space-y-8 lg:sticky lg:top-24">
             <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl">
               <img
-                src="/photos/Water resources.jpeg"
+                src="/photos/Water%20resources.jpeg"
                 alt="Engineering project image for INK Consult"
                 className="h-96 w-full object-cover"
               />
