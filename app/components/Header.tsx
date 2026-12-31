@@ -37,7 +37,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 text-white shadow-md shadow-slate-950/20 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+      <div className="mx-auto flex w-full max-w-none items-center justify-between gap-3 px-4 py-2 sm:px-8 lg:px-12 xl:px-16">
         <Link href="/#top" aria-label="Go to home" onClick={handleHomeClick} className="inline-flex items-center gap-2.5">
           <div className="rounded-md bg-white p-0.5 shadow-sm">
             <img src="/ink-new-logo.jpeg" alt="INK Consult logo" className="h-9 w-9 object-contain" />
