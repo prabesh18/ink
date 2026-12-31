@@ -70,31 +70,31 @@ export default function Services() {
     <main className="bg-[#f6f8fb] text-slate-950">
       <Header />
 
-      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-10">
-        <div className="mx-auto max-w-7xl px-5 text-center sm:px-6">
-          <h1 className="mb-2 text-3xl font-bold text-sky-900 sm:text-4xl">Our Services</h1>
-          <p className="mx-auto max-w-3xl text-sm text-slate-700 sm:text-base">Comprehensive engineering solutions delivered by experienced professionals</p>
+      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-7">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-5">
+          <h1 className="mb-1.5 text-2xl font-bold text-sky-900 sm:text-3xl">Our Services</h1>
+          <p className="mx-auto max-w-3xl text-sm text-slate-700">Comprehensive engineering solutions delivered by experienced professionals</p>
         </div>
       </section>
 
-      <section id="main-services" className="mx-auto max-w-7xl px-5 py-8 sm:px-6">
-        <div className="grid gap-4 lg:grid-cols-3">
+      <section id="main-services" className="mx-auto max-w-7xl px-4 py-6 sm:px-5">
+        <div className="grid gap-3 lg:grid-cols-3">
           {mainServices.map((service, idx) => (
-            <div key={idx} className="flex flex-col rounded-xl border border-sky-50 bg-white p-5 shadow-sm transition-all hover:shadow-md">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 p-2 shadow-sm">
-                <img src={service.iconSrc} alt={service.iconAlt} className="h-7 w-7 object-contain" />
+            <div key={idx} className="flex flex-col rounded-xl border border-sky-50 bg-white p-4 shadow-sm transition-all hover:shadow-md">
+              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 p-2 shadow-sm">
+                <img src={service.iconSrc} alt={service.iconAlt} className="h-6 w-6 object-contain" />
               </div>
-              <h2 className="mb-2 text-xl font-bold text-sky-900">{service.title}</h2>
+              <h2 className="mb-1.5 text-lg font-bold text-sky-900">{service.title}</h2>
               {service.intro ? <p className="mb-2 text-sm font-semibold text-sky-700">{service.intro}</p> : null}
-              <div className="space-y-2 text-sm leading-6 text-slate-600">
+              <div className="space-y-1.5 text-sm leading-6 text-slate-600">
                 {service.paragraphs.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
               </div>
               {service.highlights.length > 0 ? (
-                <div className="mt-4 space-y-1.5">
+                <div className="mt-3 space-y-1">
                   <p className="text-sm font-semibold text-sky-700">{service.bulletTitle ?? "Key Areas:"}</p>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-1">
                     {service.highlights.map((detail, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
                         <span className="mt-0.5 text-sky-600">✓</span>
@@ -104,20 +104,20 @@ export default function Services() {
                   </ul>
                 </div>
               ) : null}
-              {service.closing ? <p className="mt-4 text-sm italic text-slate-600">{service.closing}</p> : null}
+              {service.closing ? <p className="mt-3 text-sm italic text-slate-600">{service.closing}</p> : null}
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-white py-8">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <h2 className="mb-5 text-center text-2xl font-bold text-sky-900 sm:text-3xl">Our Specializations</h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <section className="bg-white py-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5">
+          <h2 className="mb-4 text-center text-xl font-bold text-sky-900 sm:text-2xl">Our Specializations</h2>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {specializations.map((spec, idx) => (
-              <div key={idx} className="rounded-xl border border-sky-100 bg-white p-5 shadow-sm transition-all hover:shadow-md">
-                <img src={spec.iconSrc} alt={spec.iconAlt} className="mb-3 h-10 w-10" />
-                <h3 className="mb-1 text-lg font-bold text-sky-900">{spec.title}</h3>
+              <div key={idx} className="rounded-xl border border-sky-100 bg-white p-4 shadow-sm transition-all hover:shadow-md">
+                <img src={spec.iconSrc} alt={spec.iconAlt} className="mb-2 h-8 w-8" />
+                <h3 className="mb-1 text-base font-bold text-sky-900">{spec.title}</h3>
                 <p className="text-sm text-slate-600">{spec.description}</p>
               </div>
             ))}
@@ -125,37 +125,37 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-6">
-        <h2 className="mb-5 text-center text-2xl font-bold text-sky-900 sm:text-3xl">Why Choose INK Consult?</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl bg-white p-4 text-center shadow-sm">
-            <div className="mb-2 text-3xl">🏆</div>
-            <h3 className="mb-1 text-base font-bold text-sky-900">Experienced Team</h3>
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-5">
+        <h2 className="mb-4 text-center text-xl font-bold text-sky-900 sm:text-2xl">Why Choose INK Consult?</h2>
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">🏆</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Experienced Team</h3>
             <p className="text-sm text-slate-600">15+ years of expertise in infrastructure projects</p>
           </div>
-          <div className="rounded-xl bg-white p-4 text-center shadow-sm">
-            <div className="mb-2 text-3xl">✅</div>
-            <h3 className="mb-1 text-base font-bold text-sky-900">Quality Assurance</h3>
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">✅</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Quality Assurance</h3>
             <p className="text-sm text-slate-600">Rigorous quality standards and compliance</p>
           </div>
-          <div className="rounded-xl bg-white p-4 text-center shadow-sm">
-            <div className="mb-2 text-3xl">⏱️</div>
-            <h3 className="mb-1 text-base font-bold text-sky-900">Timely Delivery</h3>
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">⏱️</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Timely Delivery</h3>
             <p className="text-sm text-slate-600">Projects completed on schedule</p>
           </div>
-          <div className="rounded-xl bg-white p-4 text-center shadow-sm">
-            <div className="mb-2 text-3xl">💰</div>
-            <h3 className="mb-1 text-base font-bold text-sky-900">Cost Effective</h3>
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">💰</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Cost Effective</h3>
             <p className="text-sm text-slate-600">Competitive pricing with maximum value</p>
           </div>
         </div>
       </section>
 
-      <section className="bg-gradient-to-r from-sky-700 to-cyan-600 py-10 text-white">
-        <div className="mx-auto max-w-7xl px-5 text-center sm:px-6">
-          <h2 className="mb-2 text-2xl font-bold sm:text-3xl">Ready to Start Your Project?</h2>
-          <p className="mb-4 text-sm sm:text-base">Contact us today for a consultation</p>
-          <a href="/#contact" className="inline-block rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-sky-700 transition-all hover:bg-sky-50">Get in Touch</a>
+      <section className="bg-gradient-to-r from-sky-700 to-cyan-600 py-7 text-white">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-5">
+          <h2 className="mb-1.5 text-xl font-bold sm:text-2xl">Ready to Start Your Project?</h2>
+          <p className="mb-3 text-sm">Contact us today for a consultation</p>
+          <a href="/#contact" className="inline-block rounded-lg bg-white px-4 py-2 text-sm font-semibold text-sky-700 transition-all hover:bg-sky-50">Get in Touch</a>
         </div>
       </section>
     </main>

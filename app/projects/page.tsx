@@ -54,30 +54,30 @@ export default function Projects() {
       <Header />
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-10">
-        <div className="mx-auto max-w-7xl px-5 text-center sm:px-6">
-          <h1 className="mb-2 text-3xl font-bold text-sky-900 sm:text-4xl">Our Projects</h1>
-          <p className="mx-auto max-w-3xl text-sm text-slate-700 sm:text-base">Portfolio of successful infrastructure projects across Nepal</p>
+      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-7">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-5">
+          <h1 className="mb-1.5 text-2xl font-bold text-sky-900 sm:text-3xl">Our Projects</h1>
+          <p className="mx-auto max-w-3xl text-sm text-slate-700">Portfolio of successful infrastructure projects across Nepal</p>
         </div>
       </section>
 
       {/* Latest 10 Projects */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-6">
-        <div className="mb-5">
-          <h2 className="mb-1 text-2xl font-bold text-slate-900">Latest Projects</h2>
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-5">
+        <div className="mb-4">
+          <h2 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">Latest Projects</h2>
           <p className="text-sm text-slate-600">Recent work — click to view details</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {([...allProjects].sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 10)).map((project) => (
             <Link key={project.id} href={`/projects/${project.slug}`} className="group">
               <div className="overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:shadow-md">
-                <div className="h-32 overflow-hidden">
+                <div className="h-28 overflow-hidden">
                   <img src={project.image} alt={project.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
                 </div>
-                <div className="p-3">
+                <div className="p-2.5">
                   <h3 className="line-clamp-2 text-sm font-semibold text-slate-900">{project.title}</h3>
-                  <div className="mt-1.5 text-xs text-slate-500">{project.location || project.category}</div>
+                  <div className="mt-1 text-xs text-slate-500">{project.location || project.category}</div>
                 </div>
               </div>
             </Link>
@@ -86,17 +86,17 @@ export default function Projects() {
       </section>
 
       {/* Major Projects Carousel */}
-      <section className="bg-slate-900 py-8 md:py-10">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mb-5">
-            <h2 className="mb-1 text-2xl font-bold text-white sm:text-3xl">Major Projects</h2>
+      <section className="bg-slate-900 py-6 md:py-7">
+        <div className="mx-auto max-w-6xl px-4 md:px-5">
+          <div className="mb-4">
+            <h2 className="mb-1 text-xl font-bold text-white sm:text-2xl">Major Projects</h2>
             <p className="text-sm text-slate-300">Featured flagship infrastructure developments</p>
           </div>
 
           {/* Carousel Container */}
           <div className="relative group" onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
             {/* Main Carousel */}
-            <div className="relative h-72 overflow-hidden rounded-2xl md:h-[360px]">
+            <div className="relative h-52 overflow-hidden rounded-[1.35rem] border border-rose-200/40 md:h-[260px]">
               <div className="relative w-full h-full">
                 {majorProjects.map((project, index) => {
                   return (
@@ -113,21 +113,21 @@ export default function Projects() {
                     </div>
 
                     {/* Content */}
-                    <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-7">
+                    <div className="absolute inset-0 flex flex-col justify-between p-4 md:p-5">
                       <div className="flex items-center gap-3">
-                        <span className="inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-semibold text-slate-900">
+                        <span className="inline-block rounded-full bg-amber-400 px-2.5 py-1 text-xs font-semibold text-slate-900">
                           {project.category}
                         </span>
                       </div>
 
                       <div className="max-w-2xl">
-                        <h3 className="mb-2 text-2xl font-bold text-white md:text-3xl">
+                        <h3 className="mb-1.5 text-xl font-bold text-white md:text-2xl">
                           {project.title}
                         </h3>
-                        <p className="mb-3 line-clamp-3 text-sm text-slate-100">
+                        <p className="mb-2.5 line-clamp-2 text-sm text-slate-100">
                           {project.shortDescription}
                         </p>
-                        <div className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-900 transition-colors">
+                        <div className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-3 py-1.5 text-sm font-semibold text-slate-900 transition-colors">
                           View Project <span>↗</span>
                         </div>
                       </div>
@@ -140,14 +140,14 @@ export default function Projects() {
               {/* Navigation Buttons */}
               <button
                 onClick={prevSlide}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-3 transition-all hidden md:flex items-center justify-center"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-2.5 transition-all hidden md:flex items-center justify-center"
                 aria-label="Previous slide"
               >
                 ←
               </button>
               <button
                 onClick={nextSlide}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-3 transition-all hidden md:flex items-center justify-center"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-2.5 transition-all hidden md:flex items-center justify-center"
                 aria-label="Next slide"
               >
                 →
@@ -155,15 +155,15 @@ export default function Projects() {
             </div>
 
             {/* Carousel Indicators */}
-            <div className="mt-4 flex justify-center gap-2">
+            <div className="mt-3 flex flex-wrap justify-center gap-1.5">
               {majorProjects.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToSlide(index)}
                   className={`transition-all ${
                     index === currentIndex
-                      ? 'bg-amber-400 w-8 h-2 rounded-full'
-                      : 'bg-slate-500 w-2 h-2 rounded-full hover:bg-slate-400'
+                      ? 'bg-amber-400 w-7 h-1.5 rounded-full'
+                      : 'bg-slate-500 w-1.5 h-1.5 rounded-full hover:bg-slate-400'
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
@@ -174,9 +174,9 @@ export default function Projects() {
       </section>
 
       {/* All Projects Grid */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-6">
-        <div className="mb-5">
-          <h2 className="mb-4 text-2xl font-bold text-slate-950">All Projects</h2>
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-5">
+        <div className="mb-4">
+          <h2 className="mb-3 text-xl font-bold text-slate-950 sm:text-2xl">All Projects</h2>
 
           {/* Filter Buttons */}
           <div className="flex flex-wrap gap-2">
@@ -199,21 +199,21 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {paginatedProjects.map((project, index) => {
             return (
             <Link href={`/projects/${project.slug}`} key={index} className="group">
               <div className="overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:shadow-md">
-                <div className="relative h-40 overflow-hidden">
+                <div className="relative h-32 overflow-hidden">
                   <img src={project.image} alt={project.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
                   <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 to-transparent p-3 opacity-0 transition-opacity group-hover:opacity-100">
                     <span className="text-sm font-semibold text-white">{project.year}</span>
                   </div>
                 </div>
-                <div className="p-4">
-                  <span className="mb-1.5 inline-block rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-700">{project.category}</span>
-                  <h3 className="line-clamp-2 text-base font-semibold text-sky-900">{project.title}</h3>
-                  <div className="mt-2 text-sm font-semibold text-sky-600 hover:text-sky-800">View Details →</div>
+                <div className="p-3">
+                  <span className="mb-1 inline-block rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-700">{project.category}</span>
+                  <h3 className="line-clamp-2 text-sm font-semibold text-sky-900 sm:text-base">{project.title}</h3>
+                  <div className="mt-1.5 text-sm font-semibold text-sky-600 hover:text-sky-800">View Details →</div>
                 </div>
               </div>
             </Link>
@@ -221,7 +221,7 @@ export default function Projects() {
           })}
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-3 md:flex-row md:justify-center md:gap-4">
+        <div className="mt-5 flex flex-col items-center gap-2.5 md:flex-row md:justify-center md:gap-4">
           <button
             onClick={() => goToPage(currentPage - 1)}
             disabled={currentPage === 1}
@@ -245,19 +245,19 @@ export default function Projects() {
       </section>
 
       {/* Project Statistics */}
-      <section className="bg-gradient-to-r from-sky-700 to-cyan-600 py-8 text-white">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="grid grid-cols-1 gap-4 text-center md:grid-cols-3">
+      <section className="bg-gradient-to-r from-sky-700 to-cyan-600 py-6 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5">
+          <div className="grid grid-cols-1 gap-3 text-center md:grid-cols-3">
             <div>
-              <div className="mb-1 text-3xl font-bold">{allProjects.length}+</div>
+              <div className="mb-1 text-2xl font-bold">{allProjects.length}+</div>
               <div className="text-sm text-sky-100">Projects Delivered</div>
             </div>
             <div>
-              <div className="mb-1 text-3xl font-bold">{categories.length - 1}</div>
+              <div className="mb-1 text-2xl font-bold">{categories.length - 1}</div>
               <div className="text-sm text-sky-100">Categories</div>
             </div>
             <div>
-              <div className="mb-1 text-3xl font-bold">98%</div>
+              <div className="mb-1 text-2xl font-bold">98%</div>
               <div className="text-sm text-sky-100">Client Satisfaction</div>
             </div>
           </div>
@@ -265,10 +265,10 @@ export default function Projects() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-6">
-        <h2 className="mb-2 text-2xl font-bold text-sky-900 sm:text-3xl">Ready to Work With Us?</h2>
-        <p className="mb-4 text-sm text-slate-700 sm:text-base">Let's discuss your infrastructure project</p>
-        <a href="/#contact" className="inline-block rounded-lg bg-sky-700 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-sky-800">Contact Us Today</a>
+      <section className="mx-auto max-w-7xl px-4 py-7 text-center sm:px-5">
+        <h2 className="mb-1.5 text-xl font-bold text-sky-900 sm:text-2xl">Ready to Work With Us?</h2>
+        <p className="mb-3 text-sm text-slate-700">Let's discuss your infrastructure project</p>
+        <a href="/#contact" className="inline-block rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-sky-800">Contact Us Today</a>
       </section>
 
     </main>

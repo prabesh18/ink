@@ -157,25 +157,25 @@ export default function ClientCarousel() {
           ref={scrollerRef}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
-          className="carousel-scroller mx-4 flex gap-3 px-2 py-3"
+          className="carousel-scroller mx-4 flex gap-2.5 px-2 py-2"
         >
           {clients.map((c, i) => (
             <div
               key={c.name}
               data-card
-              className="min-w-[180px] max-w-[210px] flex-shrink-0 snap-start rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+              className="min-w-[168px] max-w-[196px] flex-shrink-0 snap-start rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm"
             >
               <a href={c.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block">
-                <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50">
+                <div className="flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50">
                   <img
                     src={c.logo ?? c.src}
                     alt={c.name}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-full max-w-full object-contain p-4"
+                    className="max-h-full max-w-full object-contain p-3"
                   />
                 </div>
-                <div className="mt-3 text-sm font-semibold text-slate-700 text-center">{c.name}</div>
+                <div className="mt-2 text-sm font-semibold text-slate-700 text-center">{c.name}</div>
               </a>
             </div>
           ))}
@@ -189,12 +189,12 @@ export default function ClientCarousel() {
         </button>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
+      <div className="mt-3 flex items-center justify-center gap-1.5">
         {clients.map((_, i) => (
           <button
             key={i}
             onClick={() => scrollTo(i)}
-            className={`h-2 w-8 rounded-full transition-all ${i === index ? "bg-sky-600" : "bg-slate-300"}`}
+            className={`h-1.5 w-6 rounded-full transition-all ${i === index ? "bg-sky-600" : "bg-slate-300"}`}
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}

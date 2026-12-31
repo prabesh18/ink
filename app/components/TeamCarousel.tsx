@@ -77,12 +77,12 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
   const nextMember = members[getNextIndex(currentIndex)];
 
   return (
-    <div className="mx-auto max-w-6xl px-6">
-      <div className="relative flex items-center justify-center gap-4 py-4" onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
+    <div className="mx-auto max-w-6xl px-4">
+      <div className="relative flex items-center justify-center gap-3 py-2" onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
         {/* Previous Button */}
         <button
           onClick={goToPrev}
-          className="absolute left-0 z-10 rounded-full bg-sky-700 hover:bg-sky-800 text-white p-3 shadow-lg transition-colors"
+          className="absolute left-0 z-10 rounded-full bg-sky-700 hover:bg-sky-800 text-white p-2.5 shadow-lg transition-colors"
           aria-label="Previous member"
         >
           ←
@@ -90,7 +90,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
 
         {/* Left Member (Smaller) */}
         <div className="hidden lg:flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer" onClick={goToPrev}>
-          <div className="relative w-32 h-40 rounded-xl overflow-hidden shadow-lg">
+          <div className="relative h-32 w-24 overflow-hidden rounded-xl shadow-lg">
             <img
               src={prevMember.image}
               alt={prevMember.name}
@@ -100,7 +100,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sky-900/60 to-transparent"></div>
           </div>
-          <div className="mt-3 text-center">
+          <div className="mt-2 text-center">
             <p className="text-sm font-semibold text-slate-700">{prevMember.name}</p>
             <p className="text-xs text-slate-500">{prevMember.role}</p>
           </div>
@@ -108,7 +108,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
 
         {/* Center Member (Large - Featured) */}
         <div className="flex flex-col items-center">
-          <div className="relative h-56 w-44 overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-64 md:w-52">
+          <div className="relative h-48 w-36 overflow-hidden rounded-[1.15rem] border border-rose-200/70 shadow-lg transition-transform hover:scale-105 md:h-52 md:w-40">
             <img
               src={currentMember.image}
               alt={currentMember.name}
@@ -116,16 +116,16 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
               className="w-full h-full object-cover bg-slate-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sky-900/80 via-transparent to-transparent"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-              <p className="text-lg font-bold">{currentMember.name}</p>
-              <p className="mt-1 text-xs text-sky-200">{currentMember.role}</p>
+            <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
+              <p className="text-base font-bold">{currentMember.name}</p>
+              <p className="mt-0.5 text-xs text-sky-200">{currentMember.role}</p>
             </div>
           </div>
         </div>
 
         {/* Right Member (Smaller) */}
         <div className="hidden lg:flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer" onClick={goToNext}>
-          <div className="relative w-32 h-40 rounded-xl overflow-hidden shadow-lg">
+          <div className="relative h-32 w-24 overflow-hidden rounded-xl shadow-lg">
             <img
               src={nextMember.image}
               alt={nextMember.name}
@@ -135,7 +135,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sky-900/60 to-transparent"></div>
           </div>
-          <div className="mt-3 text-center">
+          <div className="mt-2 text-center">
             <p className="text-sm font-semibold text-slate-700">{nextMember.name}</p>
             <p className="text-xs text-slate-500">{nextMember.role}</p>
           </div>
@@ -144,7 +144,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
         {/* Next Button */}
         <button
           onClick={goToNext}
-          className="absolute right-0 z-10 rounded-full bg-sky-700 hover:bg-sky-800 text-white p-3 shadow-lg transition-colors"
+          className="absolute right-0 z-10 rounded-full bg-sky-700 hover:bg-sky-800 text-white p-2.5 shadow-lg transition-colors"
           aria-label="Next member"
         >
           →
@@ -152,15 +152,15 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
       </div>
 
       {/* Indicator Dots */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
         {members.map((_, idx) => (
           <button
             key={idx}
             onClick={() => goToSlide(idx)}
             className={`transition-all rounded-full ${
               idx === currentIndex
-                ? "bg-sky-700 h-3 w-12"
-                : "bg-slate-300 h-3 w-3 hover:bg-slate-400"
+                ? "bg-sky-700 h-2 w-8"
+                : "bg-slate-300 h-2 w-2 hover:bg-slate-400"
             }`}
             aria-label={`Go to team member ${idx + 1}`}
           />

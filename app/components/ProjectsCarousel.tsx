@@ -104,25 +104,25 @@ export default function ProjectsCarousel({ projects }: { projects: Project[] }) 
           ref={scrollerRef}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
-          className="carousel-scroller mx-4 flex gap-3 px-2 py-3"
+          className="carousel-scroller mx-4 flex gap-2.5 px-2 py-2"
         >
           {projects.map((project, i) => {
             return (
             <Link href={`/projects/${project.slug}`} key={project.slug} className="no-underline">
               <article
                 data-card
-                className="min-w-[240px] max-w-[260px] flex-shrink-0 snap-start rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="min-w-[220px] max-w-[240px] flex-shrink-0 snap-start rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="h-32 w-full rounded-t-xl object-cover bg-slate-100" />
-                <div className="p-3.5">
-                  <div className="flex items-center gap-3">
-                    <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sm text-sky-700">{project.icon ?? '→'}</div>
+                <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="h-28 w-full rounded-t-xl object-cover bg-slate-100" />
+                <div className="p-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sm text-sky-700">{project.icon ?? '→'}</div>
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-700">{project.category}</p>
                   </div>
-                  <h4 className="mt-2 line-clamp-2 text-base font-semibold text-slate-950">{project.title}</h4>
+                  <h4 className="mt-1.5 line-clamp-2 text-sm font-semibold text-slate-950">{project.title}</h4>
                   <p className="mt-1 text-sm text-slate-600">{project.location}</p>
-                  <div className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sky-700">→</span>
+                  <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-sky-700">→</span>
                     <span>Explore project</span>
                   </div>
                 </div>
@@ -141,30 +141,30 @@ export default function ProjectsCarousel({ projects }: { projects: Project[] }) 
         </button>
       </div>
 
-      <div className="mt-4 flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-4 md:hidden">
+      <div className="mt-3 flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3 md:hidden">
           <button
             onClick={prev}
-            className="flex-1 rounded-full bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-200"
+            className="flex-1 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-200"
             aria-label="Previous project"
           >
             Previous
           </button>
           <button
             onClick={next}
-            className="flex-1 rounded-full bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700"
+            className="flex-1 rounded-full bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700"
             aria-label="Next project"
           >
             Next
           </button>
         </div>
 
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-1.5">
           {projects.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
-              className={`h-2 w-8 rounded-full transition-all ${i === index ? "bg-sky-600" : "bg-slate-300"}`}
+              className={`h-1.5 w-6 rounded-full transition-all ${i === index ? "bg-sky-600" : "bg-slate-300"}`}
               aria-label={`Go to slide ${i + 1}`}
             />
           ))}
