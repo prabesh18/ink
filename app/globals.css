@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f8fb;
+  --foreground: #122033;
+  --accent: #0f6f8f;
+  --accent-dark: #0b5670;
 }
 
 @theme inline {
@@ -12,84 +14,160 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: auto;
+}
+
+.reveal-ready [data-reveal] {
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.reveal-ready [data-reveal="right"]:not(.is-visible) {
+  transform: translateX(-40px);
+}
+
+.reveal-ready [data-reveal="left"]:not(.is-visible) {
+  transform: translateX(40px);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+}
+
+.carousel-scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal]:not(.is-visible),
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
 body {
-  background-color: #ffffff;
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Enable smooth scrolling for in-page anchor navigation */
-html {
-  scroll-behavior: smooth;
+img {
+  max-width: 100%;
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-600 via-cyan-500 to-sky-500 px-7 py-3 text-sm font-semibold text-white shadow-xl shadow-sky-600/20 transition duration-200 ease-out hover:from-sky-700 hover:via-cyan-500 hover:to-sky-600 hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center rounded-full bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sky-900/10 transition duration-200 hover:bg-sky-800;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-full border border-sky-200 bg-white px-7 py-3 text-sm font-semibold text-sky-700 shadow-sm transition duration-200 ease-out hover:border-sky-300 hover:bg-sky-50;
+    @apply inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition duration-200 hover:border-sky-300 hover:bg-sky-50;
   }
 }
 
-@layer utilities {
-  [class~="py-24"] {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-bg-zoom {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(-2.5%, -1.5%, 0);
+  }
+}
+
+@keyframes hero-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.55);
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+    box-shadow: 0 0 0 7px rgba(251, 146, 60, 0);
+  }
+}
+
+.hero-fade-up {
+  animation: hero-fade-up 0.9s ease both;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.hero-delay-2 {
+  animation-delay: 0.24s;
+}
+
+.hero-delay-3 {
+  animation-delay: 0.36s;
+}
+
+.hero-delay-4 {
+  animation-delay: 0.48s;
+}
+
+.hero-bg-slide {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1s ease;
+  will-change: opacity, transform;
+}
+
+.hero-bg-slide.is-active {
+  opacity: 0.9;
+  animation: hero-bg-zoom 4.5s ease-out forwards;
+}
+
+.hero-dot {
+  animation: hero-dot-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-up,
+  .hero-bg-slide,
+  .hero-bg-slide.is-active,
+  .hero-dot {
+    animation: none;
+    transition: none;
   }
 
-  [class~="py-20"] {
-    padding-top: 2.5rem !important;
-    padding-bottom: 2.5rem !important;
-  }
-
-  [class~="py-16"] {
-    padding-top: 2.25rem !important;
-    padding-bottom: 2.25rem !important;
-  }
-
-  [class~="pt-24"] {
-    padding-top: 3rem !important;
-  }
-
-  [class~="pb-24"] {
-    padding-bottom: 3rem !important;
-  }
-
-  [class~="pt-20"] {
-    padding-top: 2.5rem !important;
-  }
-
-  [class~="pb-20"] {
-    padding-bottom: 2.5rem !important;
-  }
-
-  [class~="pt-16"] {
-    padding-top: 2.25rem !important;
-  }
-
-  [class~="pb-16"] {
-    padding-bottom: 2.25rem !important;
-  }
-
-  [class~="my-12"] {
-    margin-top: 1.5rem !important;
-    margin-bottom: 1.5rem !important;
-  }
-
-  [class~="mt-12"] {
-    margin-top: 1.5rem !important;
-  }
-
-  [class~="mb-12"] {
-    margin-bottom: 1.5rem !important;
+  .hero-bg-slide.is-active {
+    opacity: 0.82;
+    transform: none;
   }
 }

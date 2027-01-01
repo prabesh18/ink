@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "./components/Footer";
+import ScrollReveal from "./components/ScrollReveal";
 import SmoothHashScroll from "./components/SmoothHashScroll";
 
 const geistSans = Geist({
@@ -15,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ink-consult.vercel.app"),
   title: "INK Consult Pvt. Ltd.",
   description: "Engineering consulting services in Nepal",
 };
@@ -30,8 +32,9 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-[#f6f8fb] text-slate-900">
         <SmoothHashScroll />
+        <ScrollReveal />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

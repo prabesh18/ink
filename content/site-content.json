@@ -71,7 +71,7 @@
       "label": "Years Experience"
     },
     {
-      "value": "100+",
+      "value": "55+",
       "label": "Projects Completed"
     },
     {
@@ -87,7 +87,7 @@
     {
       "name": "Er. Hari Prasad Paudel",
       "role": "Managing Director | MSc. Water Resources",
-      "image": "/photos/hari sir.jpeg"
+      "image": "/photos/hari%20sir.jpeg"
     },
     {
       "name": "Er. Sabin Pahari",
@@ -97,7 +97,7 @@
     {
       "name": "Er. Pukar Subedi",
       "role": "Bid Manager | Civil Engineer",
-      "image": "https://images.unsplash.com/photo-1500722110805-a3fb3006b3a4?w=600&auto=format&fit=crop"
+      "image": "/photos/pukar-subedi.svg"
     },
     {
       "name": "Er. Nirjal Dhaubanjar",

@@ -43,7 +43,7 @@ const clients = [
     name: "Alternative Energy Promotion Centre",
     src: "https://via.placeholder.com/240x160?text=World+Bank",
     logo: "/photos/fwmrc.png",
-    url: "www.aepc.gov.np",
+    url: "https://www.aepc.gov.np/",
   },
   {
     name: "National Botanical Garden, Godawari",
@@ -131,7 +131,11 @@ export default function ClientCarousel() {
     const card = el.querySelectorAll("[data-card]")[i] as HTMLElement | undefined;
     if (card) {
       const paddingLeft = parseInt(getComputedStyle(el).paddingLeft, 10) || 0;
-      el.scrollTo({ left: Math.max(card.offsetLeft - paddingLeft, 0), behavior: "smooth" });
+      const wrapsToStart = i === 0 && el.scrollLeft > el.clientWidth;
+      el.scrollTo({
+        left: Math.max(card.offsetLeft - paddingLeft, 0),
+        behavior: wrapsToStart ? "auto" : "smooth",
+      });
       setIndex(i);
     }
   };
@@ -153,23 +157,25 @@ export default function ClientCarousel() {
           ref={scrollerRef}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
-          className="no-scrollbar mx-4 flex gap-6 overflow-x-auto scroll-smooth px-2 py-6 snap-x snap-mandatory"
+          className="carousel-scroller mx-4 flex gap-2.5 px-2 py-2"
         >
           {clients.map((c, i) => (
             <div
               key={c.name}
               data-card
-              className="snap-start min-w-[220px] max-w-[260px] flex-shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-md"
+              className="min-w-[168px] max-w-[196px] flex-shrink-0 snap-start rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm"
             >
               <a href={c.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block">
-                <div className="h-40 w-full flex items-center justify-center overflow-hidden rounded-xl bg-slate-50">
+                <div className="flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50">
                   <img
                     src={c.logo ?? c.src}
                     alt={c.name}
-                    className="max-h-full max-w-full object-contain p-4"
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-full max-w-full object-contain p-3"
                   />
                 </div>
-                <div className="mt-3 text-sm font-semibold text-slate-700 text-center">{c.name}</div>
+                <div className="mt-2 text-sm font-semibold text-slate-700 text-center">{c.name}</div>
               </a>
             </div>
           ))}
@@ -183,12 +189,12 @@ export default function ClientCarousel() {
         </button>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
+      <div className="mt-3 flex items-center justify-center gap-1.5">
         {clients.map((_, i) => (
           <button
             key={i}
             onClick={() => scrollTo(i)}
-            className={`h-2 w-8 rounded-full transition-all ${i === index ? "bg-sky-600" : "bg-slate-300"}`}
+            className={`h-1.5 w-6 rounded-full transition-all ${i === index ? "bg-sky-600" : "bg-slate-300"}`}
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}

@@ -67,103 +67,97 @@ export default function Services() {
   ];
 
   return (
-    <main className="bg-white text-slate-950">
+    <main className="bg-[#f6f8fb] text-slate-950">
       <Header />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-16">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <h1 className="text-5xl font-bold text-sky-900 mb-4">Our Services</h1>
-          <p className="text-xl text-slate-700 max-w-3xl mx-auto">Comprehensive engineering solutions delivered by experienced professionals</p>
+      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-7">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-5">
+          <h1 className="mb-1.5 text-2xl font-bold text-sky-900 sm:text-3xl">Our Services</h1>
+          <p className="mx-auto max-w-3xl text-sm text-slate-700">Comprehensive engineering solutions delivered by experienced professionals</p>
         </div>
       </section>
 
-      {/* Main Services */}
-      <section id="main-services" className="mx-auto max-w-7xl px-6 py-24">
-        <div className="grid gap-8 lg:grid-cols-3">
+      <section id="main-services" className="mx-auto max-w-7xl px-4 py-6 sm:px-5">
+        <div className="grid gap-3 lg:grid-cols-3">
           {mainServices.map((service, idx) => (
-            <div key={idx} className="flex flex-col rounded-2xl border border-sky-50 bg-white p-8 shadow-lg transition-all hover:shadow-2xl">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-100 p-3 shadow-sm">
-                <img src={service.iconSrc} alt={service.iconAlt} className="h-10 w-10 object-contain" />
+            <div key={idx} className="flex flex-col rounded-xl border border-sky-50 bg-white p-4 shadow-sm transition-all hover:shadow-md">
+              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 p-2 shadow-sm">
+                <img src={service.iconSrc} alt={service.iconAlt} className="h-6 w-6 object-contain" />
               </div>
-              <h2 className="mb-3 text-2xl font-bold text-sky-900">{service.title}</h2>
-              {service.intro ? <p className="mb-3 text-base font-semibold text-sky-700">{service.intro}</p> : null}
-              <div className="space-y-3 text-sm leading-7 text-slate-600">
+              <h2 className="mb-1.5 text-lg font-bold text-sky-900">{service.title}</h2>
+              {service.intro ? <p className="mb-2 text-sm font-semibold text-sky-700">{service.intro}</p> : null}
+              <div className="space-y-1.5 text-sm leading-6 text-slate-600">
                 {service.paragraphs.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
               </div>
               {service.highlights.length > 0 ? (
-                <div className="mt-6 space-y-2">
+                <div className="mt-3 space-y-1">
                   <p className="text-sm font-semibold text-sky-700">{service.bulletTitle ?? "Key Areas:"}</p>
-                  <ul className="space-y-2">
+                  <ul className="space-y-1">
                     {service.highlights.map((detail, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                        <span className="mt-1 text-sky-600">✓</span>
+                        <span className="mt-0.5 text-sky-600">✓</span>
                         <span>{detail}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               ) : null}
-              {service.closing ? <p className="mt-6 text-sm italic text-slate-600">{service.closing}</p> : null}
+              {service.closing ? <p className="mt-3 text-sm italic text-slate-600">{service.closing}</p> : null}
             </div>
           ))}
         </div>
       </section>
 
-      {/* Specializations */}
-      <section className="bg-gradient-to-b from-slate-50 to-white py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <h2 className="text-4xl font-bold text-center text-sky-900 mb-12">Our Specializations</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="bg-white py-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5">
+          <h2 className="mb-4 text-center text-xl font-bold text-sky-900 sm:text-2xl">Our Specializations</h2>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {specializations.map((spec, idx) => (
-              <div key={idx} className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all border border-sky-100 transform hover:scale-105">
-                <img src={spec.iconSrc} alt={spec.iconAlt} className="h-16 w-16 mb-4" />
-                <h3 className="text-xl font-bold text-sky-900 mb-2">{spec.title}</h3>
-                <p className="text-slate-600">{spec.description}</p>
+              <div key={idx} className="rounded-xl border border-sky-100 bg-white p-4 shadow-sm transition-all hover:shadow-md">
+                <img src={spec.iconSrc} alt={spec.iconAlt} className="mb-2 h-8 w-8" />
+                <h3 className="mb-1 text-base font-bold text-sky-900">{spec.title}</h3>
+                <p className="text-sm text-slate-600">{spec.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <h2 className="text-4xl font-bold text-center text-sky-900 mb-12">Why Choose INK Consult?</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="text-center">
-            <div className="text-5xl mb-4">🏆</div>
-            <h3 className="text-xl font-bold text-sky-900 mb-2">Experienced Team</h3>
-            <p className="text-slate-600">15+ years of expertise in infrastructure projects</p>
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-5">
+        <h2 className="mb-4 text-center text-xl font-bold text-sky-900 sm:text-2xl">Why Choose INK Consult?</h2>
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">🏆</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Experienced Team</h3>
+            <p className="text-sm text-slate-600">15+ years of expertise in infrastructure projects</p>
           </div>
-          <div className="text-center">
-            <div className="text-5xl mb-4">✅</div>
-            <h3 className="text-xl font-bold text-sky-900 mb-2">Quality Assurance</h3>
-            <p className="text-slate-600">Rigorous quality standards and compliance</p>
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">✅</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Quality Assurance</h3>
+            <p className="text-sm text-slate-600">Rigorous quality standards and compliance</p>
           </div>
-          <div className="text-center">
-            <div className="text-5xl mb-4">⏱️</div>
-            <h3 className="text-xl font-bold text-sky-900 mb-2">Timely Delivery</h3>
-            <p className="text-slate-600">Projects completed on schedule</p>
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">⏱️</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Timely Delivery</h3>
+            <p className="text-sm text-slate-600">Projects completed on schedule</p>
           </div>
-          <div className="text-center">
-            <div className="text-5xl mb-4">💰</div>
-            <h3 className="text-xl font-bold text-sky-900 mb-2">Cost Effective</h3>
-            <p className="text-slate-600">Competitive pricing with maximum value</p>
+          <div className="rounded-xl bg-white p-3.5 text-center shadow-sm">
+            <div className="mb-1.5 text-2xl">💰</div>
+            <h3 className="mb-1 text-sm font-bold text-sky-900">Cost Effective</h3>
+            <p className="text-sm text-slate-600">Competitive pricing with maximum value</p>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-gradient-to-r from-sky-700 to-cyan-600 text-white py-16">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <h2 className="text-4xl font-bold mb-4">Ready to Start Your Project?</h2>
-          <p className="text-xl mb-8">Contact us today for a consultation</p>
-          <a href="/#contact" className="inline-block px-8 py-3 bg-white text-sky-700 rounded-lg font-semibold hover:bg-sky-50 transition-all">Get in Touch</a>
+      <section className="bg-gradient-to-r from-sky-700 to-cyan-600 py-7 text-white">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-5">
+          <h2 className="mb-1.5 text-xl font-bold sm:text-2xl">Ready to Start Your Project?</h2>
+          <p className="mb-3 text-sm">Contact us today for a consultation</p>
+          <a href="/#contact" className="inline-block rounded-lg bg-white px-4 py-2 text-sm font-semibold text-sky-700 transition-all hover:bg-sky-50">Get in Touch</a>
         </div>
       </section>
-
     </main>
   );
 }
